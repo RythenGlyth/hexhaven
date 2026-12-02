@@ -1999,9 +1999,10 @@
 
     // --- 3D Canvas Rendering --------------------------------------------------
     render() {
-      if (!this._inResize && this.canvas.getBoundingClientRect) {
-        const rect = this.canvas.getBoundingClientRect();
-        if (rect.width >= 60 && rect.height >= 60 && (Math.abs(rect.width - this.width) > 1 || Math.abs(rect.height - this.height) > 1)) {
+      if (!this._inResize && this.canvas) {
+        const cw = this.canvas.clientWidth;
+        const ch = this.canvas.clientHeight;
+        if (cw >= 60 && ch >= 60 && (Math.abs(Math.round(cw) - this.width) > 1 || Math.abs(Math.round(ch) - this.height) > 1)) {
           this.resize();
           return;
         }
