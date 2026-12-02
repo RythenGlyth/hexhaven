@@ -581,9 +581,11 @@ h3 {
 }
 
 .dice-panel.expanded {
-  top: max(68px, calc(50vh - 256px));
+  zoom: 1;
+  top: max(calc(12px + 48px * var(--ui-scale, 1)), calc(50vh - 256px * var(--dice-exp-scale, var(--ui-scale, 1))));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scale(var(--dice-exp-scale, var(--ui-scale, 1)));
+  transform-origin: 50% 0%;
   width: min(560px, 92vw);
   padding: 14px;
   border-radius: 14px;
@@ -2356,6 +2358,7 @@ body:has(#modal-setup:not(.hidden)) #btn-reset-cam {
 .tabletop-badges {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 22;
 }
@@ -2395,7 +2398,7 @@ body:has(#modal-setup:not(.hidden)) #btn-reset-cam {
 }
 
 .player-fan-badge:hover {
-  transform: translate(-50%, -100%) translateY(-2px);
+  transform: translate(-50%, -100%) scale(var(--ui-scale, 1)) translateY(-2px);
   border-color: var(--player-hex);
 }
 

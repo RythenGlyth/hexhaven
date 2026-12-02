@@ -726,6 +726,7 @@ export class GameController {
       showBuildCosts: false,
       showPieceCounts: false,
       showTurnFeed: true,
+      keepBadgesOnScreen: true,
       actionBarPos: 'right',
       lang: 'en',
       playerName: '',
@@ -740,6 +741,7 @@ export class GameController {
         showBuildCosts: Boolean(parsed.showBuildCosts),
         showPieceCounts: Boolean(parsed.showPieceCounts),
         showTurnFeed: parsed.showTurnFeed !== undefined ? Boolean(parsed.showTurnFeed) : true,
+        keepBadgesOnScreen: parsed.keepBadgesOnScreen !== undefined ? Boolean(parsed.keepBadgesOnScreen) : true,
         actionBarPos: parsed.actionBarPos === 'bottom' ? 'bottom' : 'right',
         lang: SUPPORTED_LANGS.includes(parsed.lang) ? parsed.lang : 'en',
         playerName: typeof parsed.playerName === 'string' ? parsed.playerName.slice(0, 16) : '',
@@ -756,9 +758,21 @@ export class GameController {
     return clamped / 100;
   }
 
+  _syncExpandedDiceScale(scalePct = this.userPrefs?.uiScale) {
+    const clamped = Math.max(50, Math.min(200, Math.round(Number(scalePct) || 100)));
+    const scale = clamped / 100;
+    const vw = Math.max(320, window.innerWidth || 1280);
+    const vh = Math.max(320, window.innerHeight || 720);
+    const baseW = Math.min(560, vw * 0.92);
+    const maxFitScale = Math.min((vw * 0.94) / baseW, (vh - 88) / 530);
+    const expScale = scale <= 1 ? scale : Math.max(1, Math.min(scale, maxFitScale));
+    document.documentElement.style.setProperty('--dice-exp-scale', String(Number(expScale.toFixed(4))));
+  }
+
   _applyUiScale(pct) {
     const clamped = Math.max(50, Math.min(200, Math.round(Number(pct) || 100)));
     document.documentElement.style.setProperty('--ui-scale', String(clamped / 100));
+    this._syncExpandedDiceScale(clamped);
     this.diceEngine?.resize();
     if (!document.getElementById('modal-trade')?.classList.contains('hidden')) {
       this._syncTradeComposeCenter();
@@ -880,6 +894,8 @@ export class GameController {
     if (countsChk) countsChk.checked = Boolean(this.userPrefs.showPieceCounts);
     const feedChk = document.getElementById('chk-pref-turn-feed');
     if (feedChk) feedChk.checked = Boolean(this.userPrefs.showTurnFeed);
+    const badgesChk = document.getElementById('chk-pref-keep-badges');
+    if (badgesChk) badgesChk.checked = this.userPrefs.keepBadgesOnScreen !== false;
     const camMode = this.app.camViewMode || 'angle';
     document.querySelectorAll('.pref-cam-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.camMode === camMode);
@@ -6052,6 +6068,11 @@ export class GameController {
       this.userPrefs.showTurnFeed = e.target.checked;
       this._saveUserPrefs();
       this._renderTurnFeed();
+    });
+    document.getElementById('chk-pref-keep-badges')?.addEventListener('change', (e) => {
+      this.userPrefs.keepBadgesOnScreen = e.target.checked;
+      this._saveUserPrefs();
+      this.app.cardStage?.setKeepBadgesOnScreen?.(this.userPrefs.keepBadgesOnScreen);
     });
     document.querySelectorAll('.pref-cam-btn').forEach((btn) => {
       btn.addEventListener('click', () => {

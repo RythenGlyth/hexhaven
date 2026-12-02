@@ -243,6 +243,7 @@ class InselbauerApp {
           assets: this.assets,
           modeKey: this.modeKey,
           onCardSound: (kind) => playCardSound(kind),
+          keepBadgesOnScreen: this.gameController?.userPrefs?.keepBadgesOnScreen ?? true,
         });
         this.cardStage.setActionBarRight(this.actionBarPos === 'right');
         this.switchBoardMode('3-4', true);
@@ -1935,6 +1936,7 @@ class InselbauerApp {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h, false);
     if (this.cardStage) this.cardStage.resize(w, h);
+    this.gameController?._syncExpandedDiceScale?.();
     if (!this.camMovedSinceReset) {
       this.resetCamera(true, this.camViewMode);
     }

@@ -84,7 +84,7 @@ function makeTrayCountTexture(count, dotHex) {
 }
 
 export class CardStage {
-  constructor({ scene, camera, assets, modeKey = '3-4', onCardSound = null, badgeLayerEl = null }) {
+  constructor({ scene, camera, assets, modeKey = '3-4', onCardSound = null, badgeLayerEl = null, keepBadgesOnScreen = true }) {
     this.scene = scene;
     this.camera = camera;
     this.assets = assets;
@@ -92,6 +92,7 @@ export class CardStage {
     this.onCardSound = onCardSound;
     this.active = false;
     this.camViewMode = 'angle';
+    this.keepBadgesOnScreen = keepBadgesOnScreen !== false;
 
     this.rootGroup = new THREE.Group();
     this.trayGroup = new THREE.Group();
@@ -4040,6 +4041,10 @@ export class CardStage {
     this._wasAnimBusy = nowBusy;
   }
 
+  setKeepBadgesOnScreen(keep) {
+    this.keepBadgesOnScreen = Boolean(keep);
+  }
+
   _updateBadgesScreenPositions(vw, vh) {
     if (!this.badgeLayerEl) return;
     this.camera.updateMatrixWorld(true);
@@ -4051,17 +4056,29 @@ export class CardStage {
       this._v3.copy(st.badgeAnchor).project(this.camera);
       if (this._v3.z > 1) {
         badge.el.style.opacity = '0';
+        badge.el.style.pointerEvents = 'none';
         continue;
       }
-      badge.el.style.opacity = '1';
-      let sx = Math.max(halfW, Math.min(vw - halfW, (this._v3.x * 0.5 + 0.5) * vw));
-      const sy = Math.max(46, Math.min(vh - 180, (-this._v3.y * 0.5 + 0.5) * vh));
-      if (sx - halfW < 205 && sy < 195) {
-        sx = Math.max(sx, 205 + halfW);
+      const rawX = (this._v3.x * 0.5 + 0.5) * vw;
+      const rawY = (-this._v3.y * 0.5 + 0.5) * vh;
+      let sx = rawX;
+      let sy = rawY;
+      if (this.keepBadgesOnScreen) {
+        sx = Math.max(halfW, Math.min(vw - halfW, rawX));
+        sy = Math.max(46, Math.min(vh - 180, rawY));
+        if (sx - halfW < 205 && sy < 195) {
+          sx = Math.max(sx, 205 + halfW);
+        }
+        badge.el.style.opacity = '1';
+        badge.el.style.pointerEvents = '';
+      } else {
+        const visible = rawX + halfW >= 0 && rawX - halfW <= vw && rawY >= 0 && rawY - 46 <= vh;
+        badge.el.style.opacity = visible ? '1' : '0';
+        badge.el.style.pointerEvents = visible ? '' : 'none';
       }
       badge.el.style.left = `${Math.round(sx)}px`;
       badge.el.style.top = `${Math.round(sy)}px`;
-      badge.el.style.transform = 'translate(-50%, -100%)';
+      badge.el.style.transform = '';
     }
   }
 }

@@ -1432,12 +1432,16 @@
     _bindInput() {
       const getPt = (e) => {
         const rect = this.canvas.getBoundingClientRect();
-        if (rect.width > 120 && rect.height > 120 && (Math.abs(rect.width - this.width) > 1 || Math.abs(rect.height - this.height) > 1)) {
+        const cw = this.canvas.clientWidth;
+        const ch = this.canvas.clientHeight;
+        if (cw > 120 && ch > 120 && (Math.abs(cw - this.width) > 1 || Math.abs(ch - this.height) > 1)) {
           this.resize();
         }
+        const scaleX = rect.width ? (this.width / rect.width) : 1;
+        const scaleY = rect.height ? (this.height / rect.height) : 1;
         return {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY,
         };
       };
 
