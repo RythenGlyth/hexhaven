@@ -1,0 +1,175 @@
+{
+  "trayModel": "assets/models/card_tray.glb",
+  "traySize": [
+    22.0,
+    2.4,
+    10.0002
+  ],
+  "traySlots": [
+    {
+      "slotIndex": 0,
+      "x": -7.0,
+      "y": 0.8,
+      "z": 0.0
+    },
+    {
+      "slotIndex": 1,
+      "x": 0.0,
+      "y": 0.8,
+      "z": -0.0
+    },
+    {
+      "slotIndex": 2,
+      "x": 7.0,
+      "y": 0.8,
+      "z": 0.0
+    }
+  ],
+  "cardSizes": {
+    "back_single": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "back_double": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "back_large": [
+      8.0,
+      0.4,
+      12.0
+    ],
+    "res_holz_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_holz_thick": [
+      6.0001,
+      0.7,
+      8.0002
+    ],
+    "res_lehm_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_lehm_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "res_schaf_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_schaf_thick": [
+      6.0001,
+      0.7,
+      8.0001
+    ],
+    "res_weizen_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_weizen_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "res_erz_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_erz_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "res_ereigniskarte_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "res_ereigniskarte_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "dev_ritter_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "dev_ritter_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "dev_siegpunkt_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "dev_siegpunkt_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "dev_strassenbau_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "dev_strassenbau_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "dev_erfindung_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "dev_erfindung_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "dev_monopol_thin": [
+      6.0,
+      0.4,
+      8.0
+    ],
+    "dev_monopol_thick": [
+      6.0,
+      0.7,
+      8.0
+    ],
+    "award_handelsroute_thin": [
+      8.0,
+      0.4,
+      12.0
+    ],
+    "award_handelsroute_thick": [
+      8.0,
+      0.7,
+      12.0
+    ],
+    "award_rittermacht_thin": [
+      8.0,
+      0.4,
+      12.0
+    ],
+    "award_rittermacht_thick": [
+      8.0,
+      0.7,
+      12.0
+    ]
+  }
+}
