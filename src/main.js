@@ -146,7 +146,7 @@ class InselbauerApp {
     this.camera.position.set(0, 38, 42);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setSize(window.innerWidth, window.innerHeight);
+    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1928,16 +1928,35 @@ class InselbauerApp {
     if (el) el.textContent = msg;
   }
 
+  _syncViewportSize() {
+    const w = Math.max(1, this.container?.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.container?.clientHeight || window.innerHeight);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h, false);
+    if (this.cardStage) this.cardStage.resize(w, h);
+    if (!this.camMovedSinceReset) {
+      this.resetCamera(true, this.camViewMode);
+    }
+  }
+
   bindUI() {
-    window.addEventListener('resize', () => {
-      this.camera.aspect = window.innerWidth / window.innerHeight;
-      this.camera.updateProjectionMatrix();
-      this.renderer.setSize(window.innerWidth, window.innerHeight);
-      if (this.cardStage) this.cardStage.resize(window.innerWidth, window.innerHeight);
-      if (!this.camMovedSinceReset) {
-        this.resetCamera(true, this.camViewMode);
-      }
-    });
+    const scheduleViewportSync = () => {
+      this._syncViewportSize();
+      requestAnimationFrame(() => this._syncViewportSize());
+      clearTimeout(this._fsResizeTimer);
+      this._fsResizeTimer = setTimeout(() => this._syncViewportSize(), 180);
+    };
+
+    window.addEventListener('resize', () => this._syncViewportSize());
+    window.addEventListener('orientationchange', scheduleViewportSync);
+    window.visualViewport?.addEventListener('resize', () => this._syncViewportSize());
+    document.addEventListener('fullscreenchange', scheduleViewportSync);
+    document.addEventListener('webkitfullscreenchange', scheduleViewportSync);
+    if (typeof ResizeObserver !== 'undefined' && this.container) {
+      this._sceneResizeObserver = new ResizeObserver(() => this._syncViewportSize());
+      this._sceneResizeObserver.observe(this.container);
+    }
 
     document.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
